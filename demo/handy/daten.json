@@ -1,5 +1,5 @@
 {
- "erstellt": "2026-12-02T15:39+01:00",
+ "erstellt": "2026-12-02T15:54+01:00",
  "quelle_tag": "2026-12-03",
  "quelle_wochentag": 4,
  "backstube": "ARWIS Backstube",
@@ -2218,5 +2218,158 @@
    "saldo_h": -103.8,
    "menge": 44762
   }
+ },
+ "vorproduktion": {
+  "zp": "Laugenbagel TGL",
+  "sorten": [
+   {
+    "name": "Laugenbagel Käse",
+    "anteil": 40.6,
+    "prognose": [
+     737,
+     881,
+     884,
+     819,
+     881,
+     868,
+     745
+    ]
+   },
+   {
+    "name": "Laugenbagel natur",
+    "anteil": 29.2,
+    "prognose": [
+     109,
+     508,
+     842,
+     799,
+     436,
+     800,
+     486
+    ]
+   },
+   {
+    "name": "Laugenbagel Mohn",
+    "anteil": 18.1,
+    "prognose": [
+     720,
+     334,
+     330,
+     323,
+     341,
+     342,
+     262
+    ]
+   },
+   {
+    "name": "Laugenbagel Kümmel",
+    "anteil": 12.1,
+    "prognose": [
+     294,
+     283,
+     274,
+     295,
+     334,
+     211,
+     0
+    ]
+   }
+  ],
+  "historie": [
+   [
+    1820,
+    1376,
+    2348,
+    2064,
+    1772,
+    2313,
+    1468
+   ],
+   [
+    1883,
+    1545,
+    2357,
+    2493,
+    1670,
+    2297,
+    1567
+   ],
+   [
+    1889,
+    2458,
+    2299,
+    2358,
+    1659,
+    2202,
+    1567
+   ],
+   [
+    1764,
+    2458,
+    2261,
+    2244,
+    2401,
+    2184,
+    1450
+   ],
+   [
+    1790,
+    2485,
+    2130,
+    2158,
+    2571,
+    2151,
+    1371
+   ],
+   [
+    2133,
+    2460,
+    2205,
+    2161,
+    2316,
+    2045,
+    1374
+   ]
+  ],
+  "bestand": 5954,
+  "soll_eb": 6132,
+  "plan_verbrauch": 14301,
+  "rondo": [
+   {
+    "tag": 0,
+    "start": 523,
+    "dauer": 38,
+    "menge": 75.0,
+    "einheit": "Siebe"
+   },
+   {
+    "tag": 1,
+    "start": 599,
+    "dauer": 38,
+    "menge": 75.0,
+    "einheit": "Siebe"
+   },
+   {
+    "tag": 2,
+    "start": 600,
+    "dauer": 56,
+    "menge": 112.5,
+    "einheit": "Siebe"
+   },
+   {
+    "tag": 3,
+    "start": 642,
+    "dauer": 109,
+    "menge": 218.8,
+    "einheit": "Siebe"
+   },
+   {
+    "tag": 4,
+    "start": 703,
+    "dauer": 207,
+    "menge": 414.8,
+    "einheit": "Siebe"
+   }
+  ]
  }
 }

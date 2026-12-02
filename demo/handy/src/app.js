@@ -11,6 +11,7 @@ import { zeigeWoche } from "./woche.js";
 import { zeigeBackstube, setzeSichtbar } from "./backstube.js";
 import { zeigePlan } from "./plan.js";
 import { zeigeErgebnis } from "./ergebnis.js";
+import { zeigeVorproduktion } from "./vorproduktion.js";
 import { uhrzeit } from "./zeit.js";
 
 try { setLang("de"); } catch { /* Standard ist Deutsch */ }
@@ -47,6 +48,7 @@ async function start() {
     zeigeHeute(document.getElementById("k-heute"), daten);
     zeigeWoche(document.getElementById("k-woche"), daten);
     zeigePlan(document.getElementById("k-plan"), daten);
+    zeigeVorproduktion(document.getElementById("k-vorproduktion"), daten);
     zeigeErgebnis(document.getElementById("k-ergebnis"), daten);
     // „Heute“ jede Minute neu: Aufträge wechseln mit der Uhrzeit auf fertig / läuft.
     setInterval(() => zeigeHeute(document.getElementById("k-heute"), daten), 60000);
