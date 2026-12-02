@@ -1,5 +1,5 @@
 {
- "erstellt": "2026-12-02T15:54+01:00",
+ "erstellt": "2026-12-02T15:57+01:00",
  "quelle_tag": "2026-12-03",
  "quelle_wochentag": 4,
  "backstube": "ARWIS Backstube",
@@ -2026,16 +2026,18 @@
   }
  ],
  "ergebnis": {
+  "ap": "Rheon",
+  "einheit": "Stück",
   "tage": [
    {
     "off": -27,
-    "menge": 1772,
-    "prod": 86.5
+    "menge": 2361,
+    "prod": 100.5
    },
    {
     "off": -26,
-    "menge": 315,
-    "prod": null
+    "menge": 638,
+    "prod": 65.9
    },
    {
     "off": -25,
@@ -2049,174 +2051,197 @@
    },
    {
     "off": -23,
-    "menge": 1738,
-    "prod": 88.8
+    "menge": 2192,
+    "prod": 103.6
    },
    {
     "off": -22,
-    "menge": 368,
-    "prod": null
+    "menge": 88,
+    "prod": 117.4
    },
    {
     "off": -21,
-    "menge": 2901,
-    "prod": 84.7
+    "menge": 2965,
+    "prod": 93.2
    },
    {
     "off": -20,
-    "menge": 2340,
-    "prod": 77.1
+    "menge": 2740,
+    "prod": 109.7
    },
    {
     "off": -19,
-    "menge": 2928,
-    "prod": 78.3
+    "menge": 2563,
+    "prod": 101.8
    },
    {
     "off": -18,
-    "menge": 2067,
-    "prod": 85.5
+    "menge": 2631,
+    "prod": 100.6
    },
    {
     "off": -17,
-    "menge": 2293,
-    "prod": 90.9
+    "menge": 2451,
+    "prod": 99.3
    },
    {
     "off": -16,
-    "menge": 1977,
-    "prod": 81.5
+    "menge": 2281,
+    "prod": 104.1
    },
    {
     "off": -15,
-    "menge": 121,
-    "prod": null
+    "menge": 337,
+    "prod": 81.2
    },
    {
     "off": -14,
-    "menge": 3481,
-    "prod": 84.0
+    "menge": 3461,
+    "prod": 100.3
    },
    {
     "off": -13,
-    "menge": 199,
-    "prod": null
+    "menge": 769,
+    "prod": 138.1
    },
    {
     "off": -12,
-    "menge": 0,
+    "menge": 249,
     "prod": null
    },
    {
     "off": -11,
-    "menge": 2208,
-    "prod": 96.0
+    "menge": 2572,
+    "prod": 92.8
    },
    {
     "off": -10,
-    "menge": 2731,
-    "prod": 80.3
+    "menge": 3046,
+    "prod": 100.0
    },
    {
     "off": -9,
-    "menge": 2238,
-    "prod": 85.1
+    "menge": 2132,
+    "prod": 101.1
    },
    {
     "off": -8,
-    "menge": 360,
-    "prod": null
+    "menge": 167,
+    "prod": 101.8
    },
    {
     "off": -7,
-    "menge": 3476,
-    "prod": 81.1
+    "menge": 4375,
+    "prod": 109.6
    },
    {
     "off": -6,
-    "menge": 1921,
-    "prod": 83.0
+    "menge": 1973,
+    "prod": 86.0
    },
    {
     "off": -5,
-    "menge": 1890,
-    "prod": 90.4
+    "menge": 2330,
+    "prod": 105.5
    },
    {
     "off": -4,
-    "menge": 2267,
-    "prod": 80.9
+    "menge": 2296,
+    "prod": 100.2
    },
    {
     "off": -3,
-    "menge": 2203,
-    "prod": 87.2
+    "menge": 2971,
+    "prod": 115.0
    },
    {
     "off": -2,
-    "menge": 238,
-    "prod": null
+    "menge": 141,
+    "prod": 73.6
    },
    {
     "off": -1,
-    "menge": 297,
-    "prod": null
+    "menge": 185,
+    "prod": 179.0
    },
    {
     "off": 0,
-    "menge": 2433,
-    "prod": 88.1
+    "menge": 2890,
+    "prod": 98.3
    }
   ],
-  "ende_wochentag": 7,
-  "saldo": [
+  "tagesbericht": [
    {
-    "ap_id": 3,
-    "saldo_h": 0.1,
-    "prod": 100.4,
-    "soll_h": 33.8,
-    "ist_h": 33.7
+    "produkt": "Landbrot natur 750g",
+    "saldo_min": -7.8,
+    "prod": 82.8,
+    "menge": 558
    },
    {
-    "ap_id": 5,
-    "saldo_h": -0.6,
-    "prod": 97.2,
-    "soll_h": 21.4,
-    "ist_h": 22.0
+    "produkt": "Roggenkruste 1000g",
+    "saldo_min": -6.4,
+    "prod": 66.2,
+    "menge": 284
    },
    {
-    "ap_id": 1,
-    "saldo_h": 0.0,
-    "prod": 100.0,
-    "soll_h": 25.0,
-    "ist_h": 25.0
+    "produkt": "Baguette Tomate Stück",
+    "saldo_min": -3.7,
+    "prod": 71.1,
+    "menge": 121
    },
    {
-    "ap_id": 6,
-    "saldo_h": 0.8,
-    "prod": 101.5,
-    "soll_h": 53.3,
-    "ist_h": 52.5
+    "produkt": "Dinkelkruste 500g",
+    "saldo_min": -3.3,
+    "prod": 78.2,
+    "menge": 229
    },
    {
-    "ap_id": 7,
-    "saldo_h": -1.2,
-    "prod": 96.6,
-    "soll_h": 34.1,
-    "ist_h": 35.3
+    "produkt": "Baguette Zwiebel Stück",
+    "saldo_min": -3.0,
+    "prod": 81.6,
+    "menge": 177
    },
    {
-    "ap_id": 8,
-    "saldo_h": -102.9,
-    "prod": 79.1,
-    "soll_h": 389.2,
-    "ist_h": 492.1
+    "produkt": "Saatenbrot 1000g",
+    "saldo_min": -0.2,
+    "prod": 99.4,
+    "menge": 266
+   },
+   {
+    "produkt": "4-Schrot-Brot 500g",
+    "saldo_min": 3.6,
+    "prod": 125.5,
+    "menge": 137
+   },
+   {
+    "produkt": "Baguette Olive Stück",
+    "saldo_min": 3.7,
+    "prod": 172.4,
+    "menge": 119
+   },
+   {
+    "produkt": "Schweizer Kastenbrot 750g",
+    "saldo_min": 3.8,
+    "prod": 133.8,
+    "menge": 203
+   },
+   {
+    "produkt": "Hausbrot 1250g",
+    "saldo_min": 4.3,
+    "prod": 148.5,
+    "menge": 132
+   },
+   {
+    "produkt": "Kürbiskernbrot 1000g",
+    "saldo_min": 5.6,
+    "prod": 145.8,
+    "menge": 207
    }
   ],
   "gesamt": {
-   "prod": 84.3,
-   "saldo_h": -103.8,
-   "menge": 44762
+   "prod": 101.5,
+   "saldo_h": 0.8,
+   "menge": 50804
   }
  },
  "vorproduktion": {
