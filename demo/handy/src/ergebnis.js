@@ -5,7 +5,8 @@
  *
  * 1. Produktivitätskurve, −4 Wochen bis heute: Säulen = gemeldete Stück je
  *    Tag, Linie = Produktivität. Der letzte Tag der Daten liegt auf HEUTE.
- * 2. Saldo Tagesbericht: Saldo je Produkt am letzten Tag, in Minuten.
+ * 2. Saldo Tagesbericht: Saldo M (Mitarbeiter) je Produkt am letzten Tag, in Stunden.
+ *    ⭐ Simulation: der Saldo M ist im Schnappschuss skaliert (`saldo_faktor`).
  */
 import { zahl, html } from "./zeit.js";
 
@@ -61,18 +62,20 @@ function _kurve(e) {
 
 function _tagesbericht(e) {
     const zeilen = e.tagesbericht;
-    const lo = Math.min(0, ...zeilen.map((z) => z.saldo_min));
-    const hi = Math.max(0, ...zeilen.map((z) => z.saldo_min));
-    const span = Math.max(1, hi - lo);
+    const lo = Math.min(0, ...zeilen.map((z) => z.saldo_m_h));
+    const hi = Math.max(0, ...zeilen.map((z) => z.saldo_m_h));
+    const span = Math.max(0.1, hi - lo);
     const null_ = ((0 - lo) / span) * 100;
     return zeilen.map((z) => {
-        const breite = Math.max(1.5, (Math.abs(z.saldo_min) / span) * 100);
-        const links = z.saldo_min >= 0 ? null_ : null_ - breite;
-        const klasse = z.saldo_min >= 0 ? "plus" : z.prod >= 95 ? "knapp" : "minus";
-        const r = Math.round(z.saldo_min);
-        const wert = `${r > 0 ? "+" : r < 0 ? "−" : "±"}${zahl(Math.abs(r), 0)} min`;
+        const breite = Math.max(1.5, (Math.abs(z.saldo_m_h) / span) * 100);
+        const links = z.saldo_m_h >= 0 ? null_ : null_ - breite;
+        // Unter −0,15 h rot, knapp darunter orange — Prod. M je Produkt ist in den
+        // Demo-Buchungen nicht belastbar (Mitarbeiterzahlen), deshalb nach Stunden.
+        const klasse = z.saldo_m_h >= 0 ? "plus" : z.saldo_m_h > -0.15 ? "knapp" : "minus";
+        const r = Math.round(z.saldo_m_h * 10) / 10;
+        const wert = `${r > 0 ? "+" : r < 0 ? "−" : "±"}${zahl(Math.abs(r), 1)} h`;
         return `<div class="saldo-zeile tb" title="${zahl(z.menge)} Stück">
-            <div class="saldo-name">${html(z.produkt)}<small>${zahl(z.prod, 0)} % · ${zahl(z.menge)} Stück</small></div>
+            <div class="saldo-name">${html(z.produkt)}<small>${zahl(z.menge)} Stück</small></div>
             <div class="saldo-bahn"><i class="nulllinie" style="left:${null_}%"></i>
                 <b class="${klasse}" style="left:${links}%;width:${breite}%"></b></div>
             <div class="saldo-wert ${klasse}">${wert}</div>
@@ -84,13 +87,13 @@ export function zeigeErgebnis(el, daten) {
     const e = daten.ergebnis;
     if (!e) { el.innerHTML = `<h2>Ergebnis</h2><p class="unter">Keine Buchungen im Schnappschuss.</p>`; return; }
     const g = e.gesamt;
-    const tbSaldo = e.tagesbericht.reduce((s, z) => s + z.saldo_min, 0);
+    const tbSaldo = e.tagesbericht.reduce((s, z) => s + z.saldo_m_h, 0);
     el.innerHTML = `
       <h2>Ergebnis ${html(e.ap)} <span class="badge">Beispieldaten</span></h2>
       <p class="unter">Die letzten 4 Wochen an der ${html(e.ap)}, aus den Buchungen am Tracker: Soll gegen Ist.</p>
       <div class="kz">
         <div><small>Produktivität</small><b>${zahl(g.prod, 0)} <em>%</em></b></div>
-        <div><small>Saldo Soll − Ist</small><b class="${g.saldo_h < 0 ? "neg" : ""}">${g.saldo_h < 0 ? "−" : "+"}${zahl(Math.abs(g.saldo_h), 1)} <em>h</em></b></div>
+        <div><small>Saldo M, 4 Wochen</small><b class="${g.saldo_m_h < 0 ? "neg" : ""}">${g.saldo_m_h < 0 ? "−" : "+"}${zahl(Math.abs(g.saldo_m_h), 1)} <em>h</em></b></div>
         <div><small>aufgearbeitet</small><b>${zahl(g.menge)} <em>${html(e.einheit)}</em></b></div>
         <div><small>Zeitraum</small><b>4 <em>Wochen</em></b></div>
       </div>
@@ -104,7 +107,7 @@ export function zeigeErgebnis(el, daten) {
         </div>
       </div>
       <h2 style="font-size:17px;margin-top:14px">Saldo Tagesbericht</h2>
-      <p class="unter">Heute je Produkt: Minuten, die der Standard vorgibt, minus die gebuchten. Zusammen ${tbSaldo < 0 ? "−" : "+"}${zahl(Math.abs(tbSaldo), 0)} min.</p>
+      <p class="unter">Heute je Produkt, Saldo M: Mitarbeiterstunden laut Standard minus die gebuchten. Zusammen <b>${tbSaldo < 0 ? "−" : "+"}${zahl(Math.abs(tbSaldo), 1)} h</b>.</p>
       <div class="diagramm-rahmen saldo">${_tagesbericht(e)}</div>
       <p class="fuss">Die Zahlen rechnet ARWIS aus jeder Start- und Fertig-Meldung, ohne Stundenzettel.</p>`;
 }
