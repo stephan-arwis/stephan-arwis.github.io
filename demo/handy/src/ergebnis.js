@@ -5,7 +5,7 @@
  *
  * 1. Produktivitätskurve, −4 Wochen bis heute: Säulen = gemeldete Stück je
  *    Tag, Linie = Produktivität. Der letzte Tag der Daten liegt auf HEUTE.
- * 2. Saldo Tagesbericht: Saldo M (Mitarbeiter) je Produkt am letzten Tag, in Stunden.
+ * 2. Tagesbericht Stundensaldo: Saldo M (Mitarbeiter) je Produkt am letzten Tag, in Stunden.
  *    ⭐ Simulation: der Saldo M ist im Schnappschuss skaliert (`saldo_faktor`).
  */
 import { zahl, html } from "./zeit.js";
@@ -71,7 +71,7 @@ function _tagesbericht(e) {
         const links = z.saldo_m_h >= 0 ? null_ : null_ - breite;
         // Unter −0,15 h rot, knapp darunter orange — Prod. M je Produkt ist in den
         // Demo-Buchungen nicht belastbar (Mitarbeiterzahlen), deshalb nach Stunden.
-        const klasse = z.saldo_m_h >= 0 ? "plus" : z.saldo_m_h > -0.15 ? "knapp" : "minus";
+        const klasse = z.saldo_m_h >= 0 ? "plus" : z.saldo_m_h > -0.5 ? "knapp" : "minus";
         const r = Math.round(z.saldo_m_h * 10) / 10;
         const wert = `${r > 0 ? "+" : r < 0 ? "−" : "±"}${zahl(Math.abs(r), 1)} h`;
         return `<div class="saldo-zeile tb" title="${zahl(z.menge)} Stück">
@@ -97,7 +97,7 @@ export function zeigeErgebnis(el, daten) {
         <div><small>aufgearbeitet</small><b>${zahl(g.menge)} <em>${html(e.einheit)}</em></b></div>
         <div><small>Zeitraum</small><b>4 <em>Wochen</em></b></div>
       </div>
-      <h2 style="font-size:17px;margin-top:6px">Produktivitätskurve</h2>
+      <h2 style="font-size:17px;margin-top:6px">Produktivität</h2>
       <p class="unter">Säulen: gemeldete Stück je Tag. Linie: Produktivität = Sollzeit ÷ Istzeit; über 100 % ist schneller als der Standard.</p>
       <div class="diagramm-rahmen">${_kurve(e)}
         <div class="legende7">
@@ -106,7 +106,7 @@ export function zeigeErgebnis(el, daten) {
           <span><i style="border-top:2px dashed var(--gruen);height:0;vertical-align:3px;background:none"></i>100 % = Standard</span>
         </div>
       </div>
-      <h2 style="font-size:17px;margin-top:14px">Saldo Tagesbericht</h2>
+      <h2 style="font-size:17px;margin-top:14px">Tagesbericht Stundensaldo</h2>
       <p class="unter">Heute je Produkt, Saldo M: Mitarbeiterstunden laut Standard minus die gebuchten. Zusammen <b>${tbSaldo < 0 ? "−" : "+"}${zahl(Math.abs(tbSaldo), 1)} h</b>.</p>
       <div class="diagramm-rahmen saldo">${_tagesbericht(e)}</div>
       <p class="fuss">Die Zahlen rechnet ARWIS aus jeder Start- und Fertig-Meldung, ohne Stundenzettel.</p>`;
