@@ -89,7 +89,7 @@ export function zeigeErgebnis(el, daten) {
     const g = e.gesamt;
     const tbSaldo = e.tagesbericht.reduce((s, z) => s + z.saldo_m_h, 0);
     el.innerHTML = `
-      <h2>Ergebnis ${html(e.ap)} <span class="badge">Beispieldaten</span></h2>
+      <h2>Ergebnis ${html(e.ap)}</h2>
       <p class="unter">Die letzten 4 Wochen an der ${html(e.ap)}, aus den Buchungen am Tracker: Soll gegen Ist.</p>
       <div class="kz">
         <div><small>Produktivität</small><b>${zahl(g.prod, 0)} <em>%</em></b></div>

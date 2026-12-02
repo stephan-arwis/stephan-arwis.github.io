@@ -35,7 +35,7 @@ export function zeigeWoche(el, daten) {
         </div>`;
     }).join("");
     el.innerHTML = `
-      <h2>Die nächsten 7 Tage <span class="badge">Beispieldaten</span></h2>
+      <h2>Die nächsten 7 Tage</h2>
       <p class="unter">Geplante Stunden je Arbeitsplatz. Die gestrichelte Linie zeigt, was die Schicht hergibt.</p>
       <div class="legende7">
         <span><i style="background:#5B8FD9"></i>passt</span>

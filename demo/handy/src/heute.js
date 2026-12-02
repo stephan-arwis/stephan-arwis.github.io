@@ -46,7 +46,7 @@ export function zeigeHeute(el, daten) {
     }
     const ap = aps.find((a) => a.id === _apWahl);
     el.innerHTML = `
-      <h2>Heute in der Backstube <span class="badge">Beispieldaten</span></h2>
+      <h2>Heute in der Backstube</h2>
       <p class="unter">Stand ${uhrzeit()} Uhr · jede Buchung am Tracker erscheint hier sofort</p>
       ${_kennzahlen(slots)}
       <h2 style="font-size:17px;margin-top:6px">Auslastung je Arbeitsplatz</h2>

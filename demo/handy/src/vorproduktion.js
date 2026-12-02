@@ -99,7 +99,7 @@ export function zeigeVorproduktion(el, daten) {
     const hm = (m) => `${String(Math.floor(m / 60)).padStart(2, "0")}:00`;
 
     el.innerHTML = `
-      <h2>Vom Verkauf zur Vorproduktion <span class="badge">Beispieldaten</span></h2>
+      <h2>Vom Verkauf zur Vorproduktion <button type="button" class="kopf-start" id="vp-start">▶ Abspielen</button></h2>
       <div class="pl-schritte">${"<span></span>".repeat(4)}</div>
       <div class="pl-titel" id="vp-titel"></div>
       <div class="pl-text" id="vp-text"></div>
@@ -141,7 +141,7 @@ export function zeigeVorproduktion(el, daten) {
         <div class="vp-achse"><span>${hm(a0)}</span><span>${hm((a0 + a1) / 2)}</span><span>${hm(a1)}</span></div>
       </div>
       <div class="pl-ergebnis" id="vp-ergebnis">✓ ${zahl(siebe, 0)} ${html(einheit)} an ${new Set(v.rondo.map((x) => x.tag)).size} Tagen eingeplant · ohne Excel-Liste, jede Woche neu</div>
-      <div class="pl-knopf"><button type="button" id="vp-start">▶ Abspielen</button><button type="button" class="zweit" id="vp-weiter">Schritt weiter</button></div>`;
+      <div class="pl-knopf"><button type="button" class="zweit" id="vp-weiter">Schritt weiter</button></div>`;
 
     const g = (id) => el.querySelector("#" + id);
     const svg = g("vp-svg");
@@ -181,8 +181,8 @@ export function zeigeVorproduktion(el, daten) {
     const neu = () => {
         _timer.forEach(clearTimeout); _timer = [];
         schritt = 0; markiere();
-        g("vp-titel").textContent = "Vom Verkauf zur Vorproduktion";
-        g("vp-text").textContent = "Wie aus dem Verkauf der Plan fürs Zwischenlager wird, in vier Schritten.";
+        g("vp-titel").textContent = "Wie aus dem Verkauf der Plan fürs Zwischenlager wird";
+        g("vp-text").textContent = "In vier Schritten: ▶ Abspielen oder Schritt für Schritt.";
         ["vp-f1", "vp-f3", "vp-f4"].forEach((id) => g(id).classList.remove("da", "fliesst"));
         setze(".hist", false); setze(".prog", false); svg.classList.remove("mit-prog");
         el.querySelectorAll(".vp-slot").forEach((s) => s.classList.remove("da"));

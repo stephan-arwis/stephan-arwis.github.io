@@ -107,7 +107,7 @@ export function zeigePlan(el, daten) {
 
     const balken = ketten.flatMap((k, ki) => k.map((s, si) => ({ s, ki, si, letzter: si === k.length - 1 })));
     el.innerHTML = `
-      <h2>So entsteht der Plan <span class="badge">Beispieldaten</span></h2>
+      <h2>So entsteht der Plan <button type="button" class="kopf-start" id="pl-start">▶ Abspielen</button></h2>
       <div class="pl-schritte">${"<span></span>".repeat(4)}</div>
       <div class="pl-titel" id="pl-titel"></div>
       <div class="pl-text" id="pl-text"></div>
@@ -121,7 +121,7 @@ export function zeigePlan(el, daten) {
         <div class="pl-achse"><span>${hm(t0)}</span><span>${hm((t0 + t1) / 2)}</span><span>${hm(t1)}</span></div>
       </div>
       <div class="pl-ergebnis" id="pl-ergebnis">✓ Plan fertig in 4 Sekunden · 0 Konflikte · alle Aufträge pünktlich zum Versand</div>
-      <div class="pl-knopf"><button type="button" id="pl-start">▶ Abspielen</button><button type="button" class="zweit" id="pl-weiter">Schritt weiter</button></div>`;
+      <div class="pl-knopf"><button type="button" class="zweit" id="pl-weiter">Schritt weiter</button></div>`;
 
     const bahnen = Object.fromEntries([...el.querySelectorAll(".pl-bahn")].map((b) => [b.dataset.ap, b]));
     for (const b of balken) {
@@ -170,8 +170,8 @@ export function zeigePlan(el, daten) {
     const neu = () => {
         _timer.forEach(clearTimeout); _timer = [];
         schritt = 0; markiere();
-        g("pl-titel").textContent = "So entsteht der Plan";
-        g("pl-text").textContent = "Vom Backzettel zum fertigen Plan — in vier Schritten.";
+        g("pl-titel").textContent = "Vom Backzettel zum smarten Produktionsplan";
+        g("pl-text").textContent = "In vier Schritten: ▶ Abspielen oder Schritt für Schritt.";
         [...g("pl-zettel").children].forEach((z) => z.classList.remove("da"));
         balken.forEach((b) => { b.el.classList.remove("da", "konflikt"); b.el.style.left = x(b.s.a); });
         g("pl-versand").classList.remove("da"); g("pl-ergebnis").classList.remove("da");
