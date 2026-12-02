@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4A6BC1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ARWIS Backstube">
+<title>ARWIS Backstube · Backstube in der Hosentasche</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="ausl.css">
+<style>
+  /* Handy-Demo ARWIS (Ninox #1405) — Hochformat, Karten zum Wischen.
+     Konzept: docs_pages/Konzept-1405-Dashboard-PWA-Handy.md */
+  :root{
+    --blau:#4A6BC1; --blau-soft:#EDF1FA; --tx:#1F1E1B; --tx2:#7d786f; --tx3:#b3ada3;
+    --linie:rgba(31,30,27,.10); --gruen:#2E7D32; --amber:#C77A2A; --rot:#C0392B; --teal:#1F9E77;
+    --karte:#fff; --grund:#F1F2F5;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;height:100%;background:var(--grund);color:var(--tx);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;overscroll-behavior:none;}
+  body{display:flex;flex-direction:column;}
+
+  header.kopf{flex:0 0 auto;padding:calc(env(safe-area-inset-top) + 10px) 16px 6px;
+    background:var(--karte);border-bottom:1px solid var(--linie);}
+  .kopf-zeile{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+  .marke{font-weight:800;font-size:18px;letter-spacing:.01em;}
+  .marke span{color:var(--blau);}
+  .uhr{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:6px;}
+  .live-punkt{width:8px;height:8px;border-radius:50%;background:var(--gruen);animation:puls 2.2s ease-in-out infinite;}
+  @keyframes puls{0%,100%{box-shadow:0 0 0 0 rgba(46,125,50,.45);}50%{box-shadow:0 0 0 5px rgba(46,125,50,0);}}
+  .reiter{display:flex;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none;}
+  .reiter::-webkit-scrollbar{display:none;}
+  .reiter button{flex:0 0 auto;font:inherit;font-size:13px;font-weight:600;border:1px solid var(--linie);
+    background:#fff;color:var(--tx2);border-radius:999px;padding:5px 11px;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+  .reiter button.is-aktiv{background:var(--blau);border-color:var(--blau);color:#fff;}
+
+  main.karten{flex:1 1 auto;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+  main.karten::-webkit-scrollbar{display:none;}
+  section.karte{flex:0 0 100%;width:100%;scroll-snap-align:start;overflow-y:auto;padding:14px 14px calc(env(safe-area-inset-bottom) + 28px);}
+  .karte h2{font-size:20px;margin:2px 2px 4px;}
+  .karte .unter{font-size:13px;color:var(--tx2);margin:0 2px 12px;}
+  .badge{display:inline-block;font-size:11px;font-weight:700;color:var(--amber);background:rgba(199,122,42,.12);
+    padding:3px 9px;border-radius:999px;margin-left:6px;vertical-align:middle;}
+
+  /* Kennzahlen */
+  .kz{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px;}
+  .kz > div{background:var(--karte);border:1px solid var(--linie);border-radius:14px;padding:10px 12px;}
+  .kz small{display:block;font-size:12px;color:var(--tx2);}
+  .kz b{display:block;font-size:24px;margin-top:2px;font-variant-numeric:tabular-nums;}
+  .kz b em{font-style:normal;font-size:13px;color:var(--tx2);font-weight:600;}
+  .fortschritt{height:8px;border-radius:6px;background:rgba(31,30,27,.08);overflow:hidden;margin-top:6px;}
+  .fortschritt i{display:block;height:100%;background:var(--blau);border-radius:6px;}
+
+  /* AP-Auswahl */
+  .ap-pills{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none;}
+  .ap-pills::-webkit-scrollbar{display:none;}
+  .ap-pills button{flex:0 0 auto;font:inherit;font-size:14px;font-weight:600;border:1px solid var(--linie);background:#fff;
+    color:var(--tx);border-radius:999px;padding:7px 13px;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+  .ap-pills button.is-aktiv{background:var(--blau);border-color:var(--blau);color:#fff;}
+  /* Whiteboard aus dem Tracker aufs Handy: Rahmen bleibt (Whiteboard-Optik),
+     Kennzahlen zweispaltig, Namens- und Prozentspalte schmaler, Gantt wischbar. */
+  .whiteboard{overflow-x:auto;margin:0 -6px;}
+  .whiteboard .ausl-block{margin:0.2rem 0.3rem 0.6rem;padding:0.7rem 0.7rem 0.8rem;min-width:0;}
+  .whiteboard .ausl-block .ausl-unter{font-size:0.95rem;}
+  .whiteboard .ausl-kz{display:grid;grid-template-columns:1fr 1fr;gap:0.45rem;}
+  .whiteboard .ausl-kz > div{padding:0.4rem 0.6rem;font-size:0.75rem;}
+  .whiteboard .ausl-kz b{font-size:1.15rem;}
+  .whiteboard .ausl-gantt{min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .whiteboard .ausl-zeile{min-width:1100px;}
+  .whiteboard .ausl-achsbahn .ausl-tick:nth-child(even){visibility:hidden;}
+  .whiteboard .ausl-zeile{grid-template-columns:74px 1fr 54px;min-height:48px;}
+  .whiteboard .ausl-name{position:sticky;left:0;z-index:3;background:#fff;}
+  .whiteboard .ausl-name{font-size:0.8rem;}
+  .whiteboard .ausl-balken small{display:none;}
+  .whiteboard .ausl-legende{font-size:0.75rem;}
+  .wb-hinweis{font-size:12px;color:var(--tx3);margin:6px 4px 0;}
+  .detail{margin-top:10px;background:var(--blau-soft);border-radius:12px;padding:9px 12px;font-size:14px;display:none;}
+  .detail.is-offen{display:block;}
+
+  /* 7 Tage */
+  .woche{display:flex;flex-direction:column;gap:10px;}
+  .woche-ap{background:var(--karte);border:1px solid var(--linie);border-radius:14px;padding:10px 12px;}
+  .woche-kopf{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:15px;}
+  .woche-kopf small{font-weight:600;color:var(--tx2);font-size:12px;}
+  .balken7{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:84px;margin-top:8px;}
+  .tag7{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;}
+  .tag7 .saeule{width:100%;border-radius:6px 6px 3px 3px;background:var(--blau);min-height:2px;transition:height .6s;}
+  .tag7 .saeule.ok{background:#5B8FD9;} .tag7 .saeule.knapp{background:var(--amber);} .tag7 .saeule.voll{background:var(--rot);}
+  .tag7 .kap{position:absolute;left:-2px;right:-2px;border-top:2px dashed rgba(31,30,27,.35);}
+  .tag7 .wert{font-size:11px;color:var(--tx2);margin-bottom:2px;font-variant-numeric:tabular-nums;}
+  .tage7{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:4px;font-size:11px;color:var(--tx2);text-align:center;}
+  .tage7 .heute{color:var(--blau);font-weight:800;}
+  .legende7{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--tx2);margin:4px 2px 10px;}
+  .legende7 i{display:inline-block;width:12px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px;}
+
+  .fuss{font-size:11px;color:var(--tx3);text-align:center;margin-top:18px;}
+</style>
+</head>
+<body>
+<header class="kopf">
+  <div class="kopf-zeile">
+    <div class="marke">ARWIS <span>Backstube</span></div>
+    <div class="uhr"><span class="live-punkt"></span><span id="uhr">--:--</span></div>
+  </div>
+  <nav class="reiter" id="reiter"></nav>
+</header>
+<main class="karten" id="karten">
+  <section class="karte" id="k-backstube" data-titel="Deine Backstube"></section>
+  <section class="karte" id="k-heute" data-titel="Heute"></section>
+  <section class="karte" id="k-woche" data-titel="7 Tage"></section>
+  <section class="karte" id="k-plan" data-titel="So entsteht der Plan"></section>
+</main>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

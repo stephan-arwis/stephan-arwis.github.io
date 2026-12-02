@@ -1,0 +1,132 @@
+/* Aus pp_bde_pwa/index.html (Zeilen 555–683): Stile der Auslastungs-Whiteboards
+   (zeichneAuslastung). Beim Bauen nicht kopiert — bei Änderungen im Tracker hier nachziehen. */
+:root { --accent-primary:#4A6BC1; --accent-light:#7088D0; --accent-soft:#EDF1FA; }
+.platz-pill {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  min-height: 48px; padding: 0.55rem 1.25rem;
+  border: 1.5px solid #d9dbe3; border-radius: 999px;
+  background: white; color: #4a4f5c;
+  font: inherit; font-size: 1.05rem; font-weight: 600;
+  cursor: pointer; touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.platz-pill.is-aktiv {
+  background: var(--accent-primary); border-color: var(--accent-primary);
+  color: white;
+}
+.platz-punkt { width: 10px; height: 10px; border-radius: 50%; }
+.platz-pill.is-aktiv .platz-punkt { background: white !important; }
+.platz-zahl {
+  font-size: 0.8rem; font-weight: 700; border-radius: 999px;
+  padding: 0.1rem 0.55rem; background: #eef0f4; color: #4a4f5c;
+}
+.platz-pill.is-aktiv .platz-zahl { background: rgba(255,255,255,0.25); color: white; }
+.platz-f0 { --platz: #4A6BC1; } .platz-f1 { --platz: #2E9E6B; }
+.platz-f2 { --platz: #D98A1E; } .platz-f3 { --platz: #8E5BB5; }
+.platz-punkt.platz-f0, .platz-punkt.platz-f1,
+.platz-punkt.platz-f2, .platz-punkt.platz-f3 { background: var(--platz); }
+/* „Alle …": das Feld links trägt den Platz statt der Reihenfolge */
+.slot-row-position.is-platz {
+  flex-direction: column; gap: 1px; line-height: 1;
+  background: var(--platz); border-color: var(--platz); color: white;
+}
+.slot-row-position.is-ohne-platz { background: #eceff1; border-color: #cfd8dc; color: #90a4ae; }
+.slot-row-platz-e { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.3px; opacity: 0.9; }
+.slot-row-platz-n { font-size: 1.6rem; font-weight: 800; }
+/* ⛔ Der nächste behält seine Platz-Farbe — die grüne Füllung von
+   `.is-naechste .slot-row-position` (weiter unten) überdeckte sie sonst.
+   Grün wird hier nur der Ring. */
+.slot-row.is-naechste .slot-row-position.is-platz {
+  background: var(--platz); border-color: var(--platz); font-size: inherit;
+  box-shadow: 0 0 0 3px #1e9a37;
+}
+.slot-row.is-naechste .slot-row-position.is-ohne-platz { background: #eceff1; border-color: #cfd8dc; color: #90a4ae; }
+.platz-ohne { --platz: #90a4ae; }
+.platz-punkt.platz-ohne { background: var(--platz); }
+/* Sprung aus dem Auslastungs-Fenster: Auftrag kurz hervorheben */
+.slot-row.is-gesprungen, .aktiv-buchung.is-gesprungen {
+  outline: 4px solid #FFB300; outline-offset: 2px;
+  transition: outline-color 0.4s;
+}
+
+/* ── Auslastungs-Fenster (ARWIS1 15.11.2026) ───────────────────── */
+.ausl { font-size: 1rem; color: #222; }
+/* Nur-Lese-Ansicht „Auslastung“ (Seite 10 Backstube Live, 19.11.2026) */
+body.ist-ausl-ansicht { background: #fff; height: auto; overflow: visible; }
+body.ist-ausl-ansicht #app, body.ist-ausl-ansicht main {
+  height: auto; max-height: none; overflow: visible; }
+body.ist-ausl-ansicht main { padding: 0.4rem 0.6rem; max-width: none; }
+/* Whiteboard: kräftiger Alu-Rahmen, leicht abgehoben (ARWIS1 19.11.2026:
+   „etwas stärkerer Rahmen … 3D-Effekt wie ein Whiteboard“) */
+.ausl-block {
+  position: relative; margin: 0.4rem 0.3rem 1.6rem; padding: 0.9rem 1.1rem 1rem;
+  border-radius: 10px; border: 6px solid #c9ced6;
+  border-top-color: #dfe3e8; border-left-color: #d7dbe1; border-bottom-color: #aeb4bd;
+  background: linear-gradient(160deg, #ffffff 0%, #fbfcfd 55%, #f2f4f7 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.9),
+    inset 0 0 0 1px rgba(0,0,0,.06),
+    0 2px 3px rgba(0,0,0,.10),
+    0 10px 22px rgba(30,40,60,.16);
+}
+/* Stiftablage unten entfernt (ARWIS1 19.11.2026: dunkelgrauer Schatten) */
+.ausl-titel { margin: 0 0 0.2rem; font-size: 1.25rem; }
+.ausl-block .ausl-unter { font-size: 1.2rem; font-weight: 600; color: #222; }
+.ausl-info { min-height: 1.4em; margin-top: 0.4rem; font-size: 0.95rem; color: #333; }
+.ausl-aps { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.6rem; }
+.ausl-ap {
+  border: 1.5px solid #d9dbe3; border-radius: 999px; background: white;
+  padding: 0.5rem 1rem; font: inherit; font-weight: 600; cursor: pointer;
+  min-height: 44px;
+}
+.ausl-ap.is-aktiv { background: var(--accent-primary); border-color: var(--accent-primary); color: white; }
+.ausl-unter { color: #555; font-size: 0.95rem; margin-bottom: 0.6rem; }
+.ausl-kz { display: flex; gap: 0.7rem; flex-wrap: wrap; margin-bottom: 0.9rem; }
+.ausl-kz > div { background: #f5f7fb; border-radius: 10px; padding: 0.5rem 0.9rem; font-size: 0.85rem; color: #555; }
+.ausl-kz b { display: block; font-size: 1.4rem; color: #222; }
+.ausl-gantt { min-width: 760px; }
+.ausl-zeile { display: grid; grid-template-columns: 150px 1fr 76px; align-items: center;
+              min-height: 58px; border-bottom: 1px solid #eef0f4; }
+.ausl-achse { min-height: 28px; border-bottom: 1px solid #e3e6ee; }
+.ausl-name { font-weight: 700; font-size: 1.05rem; display: flex; align-items: center; gap: 0.5rem; }
+.ausl-bahn { position: relative; height: 46px; }
+.ausl-achsbahn { height: 26px; }
+.ausl-tick { position: absolute; top: 4px; font-size: 0.78rem; color: #667;
+             transform: translateX(-50%); white-space: nowrap; }
+.ausl-stunde { position: absolute; top: 0; bottom: 0; border-left: 1px dashed #e4e7ee; }
+.ausl-ausser { position: absolute; top: 0; bottom: 0;
+               background: repeating-linear-gradient(135deg, #f3f4f7 0 6px, #e9ebf0 6px 12px); }
+.ausl-balken {
+  position: absolute; top: 5px; height: 36px; border-radius: 7px;
+  background: var(--platz); color: white; border: 2px solid transparent;
+  font: inherit; font-size: 0.8rem; font-weight: 600; text-align: left;
+  padding: 2px 7px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  line-height: 1.15; cursor: pointer; touch-action: manipulation;
+}
+.ausl-balken small { display: block; font-weight: 500; opacity: 0.9; font-size: 0.7rem; }
+/* Kap-Faktor < 4: höhere Balken, größere Schrift */
+.ausl-balken.is-hoch { font-size: 0.95rem; padding: 6px 9px; }
+.ausl-balken.is-hoch small { font-size: 0.8rem; margin-top: 2px; }
+.ausl-balken.is-fertig { opacity: 0.38; }
+.ausl-balken.is-laeuft { border-color: #1e9a37; box-shadow: 0 0 0 3px rgba(30,154,55,0.35);
+                         animation: naechste-pulse 2.2s ease-in-out infinite; }
+.ausl-balken.is-pause { border-color: #E8710A; border-style: dashed; }
+.ausl-balken.is-nicht { background: repeating-linear-gradient(135deg, #cfd8dc 0 5px, #eceff1 5px 10px);
+                        color: #546e7a; }
+.ausl-jetzt { position: absolute; top: -2px; bottom: -2px; border-left: 2.5px solid #d32f2f; z-index: 3; }
+.ausl-jetzt span { position: absolute; top: -20px; left: -22px; background: #d32f2f; color: white;
+                   font-size: 0.7rem; font-weight: 700; border-radius: 6px; padding: 1px 6px; }
+.ausl-proz { text-align: right; font-weight: 800; font-size: 1.15rem; }
+.ausl-proz small { display: block; font-size: 0.7rem; color: #889; font-weight: 600; }
+.ausl-proz-kopf { font-size: 0.7rem; color: #889; font-weight: 600; }
+.ausl-legende { display: flex; gap: 1rem; flex-wrap: wrap; padding: 0.7rem 0 0 150px;
+                font-size: 0.78rem; color: #556; }
+.ausl-legende i { display: inline-block; width: 18px; height: 12px; border-radius: 3px;
+                  vertical-align: -2px; margin-right: 5px; background: #888; }
+.ausl-legende i.is-fertig { opacity: 0.38; }
+.ausl-legende i.is-laeuft { box-shadow: 0 0 0 2px #1e9a37; }
+.ausl-legende i.is-nicht { background: repeating-linear-gradient(135deg, #cfd8dc 0 4px, #eceff1 4px 8px); }
+.ausl-legende i.is-ausser { background: repeating-linear-gradient(135deg, #f3f4f7 0 4px, #e2e5ec 4px 8px); }
+.ausl-leer { font-size: 1.2rem; color: #666; padding: 2rem; text-align: center; }
+
+/* Ein Platz gewählt: echte Lücke auf dem Platz */
