@@ -100,6 +100,25 @@
   .legende7{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--tx2);margin:4px 2px 10px;}
   .legende7 i{display:inline-block;width:12px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px;}
 
+  /* Ergebnis */
+  .diagramm-rahmen{background:var(--karte);border:1px solid var(--linie);border-radius:14px;padding:10px 8px 6px;}
+  .diagramm{width:100%;height:auto;display:block;}
+  .diagramm .ax{font-size:9px;fill:var(--tx2);font-variant-numeric:tabular-nums;}
+  .diagramm .ax100{fill:var(--gruen);font-weight:700;}
+  .diagramm-rahmen .legende7{margin:6px 4px 2px;}
+  .kz b.neg{color:var(--rot);}
+  .saldo{display:flex;flex-direction:column;gap:9px;padding:12px 12px 10px;}
+  .saldo-zeile{display:grid;grid-template-columns:82px 1fr 62px;align-items:center;gap:8px;}
+  .saldo-name{font-size:14px;font-weight:700;line-height:1.1;}
+  .saldo-name small{display:block;font-size:11px;font-weight:600;color:var(--tx2);}
+  .saldo-bahn{position:relative;height:18px;background:rgba(31,30,27,.04);border-radius:5px;}
+  .saldo-bahn .nulllinie{position:absolute;top:-3px;bottom:-3px;width:1.5px;background:rgba(31,30,27,.45);}
+  .saldo-bahn b{position:absolute;top:2px;bottom:2px;border-radius:4px;}
+  .saldo-bahn b.plus{background:var(--gruen);} .saldo-bahn b.knapp{background:var(--amber);} .saldo-bahn b.minus{background:var(--rot);}
+  .saldo-wert{font-size:13px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;}
+  .saldo-wert.plus{color:var(--gruen);} .saldo-wert.knapp{color:var(--amber);} .saldo-wert.minus{color:var(--rot);}
+  .erkenntnis{margin:12px 2px 0;background:var(--blau-soft);border-radius:12px;padding:10px 12px;font-size:14px;}
+
   .fuss{font-size:11px;color:var(--tx3);text-align:center;margin-top:18px;}
 </style>
 </head>
@@ -112,10 +131,11 @@
   <nav class="reiter" id="reiter"></nav>
 </header>
 <main class="karten" id="karten">
-  <section class="karte" id="k-backstube" data-titel="Deine Backstube"></section>
+  <section class="karte" id="k-plan" data-titel="So entsteht der Plan"></section>
+  <section class="karte" id="k-backstube" data-titel="Backstube live"></section>
   <section class="karte" id="k-heute" data-titel="Heute"></section>
   <section class="karte" id="k-woche" data-titel="7 Tage"></section>
-  <section class="karte" id="k-plan" data-titel="So entsteht der Plan"></section>
+  <section class="karte" id="k-ergebnis" data-titel="Ergebnis"></section>
 </main>
 <script type="module" src="src/app.js"></script>
 </body>

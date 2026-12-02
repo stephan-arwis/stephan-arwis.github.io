@@ -1,5 +1,5 @@
 /**
- * Karte „Deine Backstube“ — die Animation im HOCHFORMAT (Ninox #1405, W2).
+ * Karte „Backstube live“ — die Animation im HOCHFORMAT (Ninox #1405, W2).
  *
  * Vorbild ist `assets/backstube_live_wide.html` (Breitbild, Seite 10 und
  * updates.arwis.de/demo). Dort laufen die Stationen nebeneinander; auf dem
@@ -79,7 +79,7 @@ export function zeigeBackstube(el, daten) {
     const bander = STATIONEN.map((s) =>
         `<div class="bs-band" style="top:${s.von * H}px;height:${(s.bis - s.von) * H}px"><span class="bs-blab">${s.name}</span></div>`).join("");
     el.innerHTML = `
-      <h2>Deine Backstube <span class="badge">Vorschau</span></h2>
+      <h2>Backstube live <span class="badge">Vorschau</span></h2>
       <p class="unter" id="bs-ctx">Schicht läuft · ${uhrzeit()} Uhr</p>
       <div class="bs-buehne" id="bs-buehne">
         ${bander}

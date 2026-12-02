@@ -1,23 +1,9 @@
 {
- "erstellt": "2026-12-02T14:06+01:00",
+ "erstellt": "2026-12-02T15:39+01:00",
  "quelle_tag": "2026-12-03",
  "quelle_wochentag": 4,
  "backstube": "ARWIS Backstube",
  "arbeitsplaetze": [
-  {
-   "id": 1,
-   "name": "Rondo",
-   "kap_faktor": 1,
-   "kap_einheit_label": "",
-   "typ": "Aufarbeitungslinie/Tisch"
-  },
-  {
-   "id": 2,
-   "name": "Froster",
-   "kap_faktor": 1,
-   "kap_einheit_label": "",
-   "typ": "Standard"
-  },
   {
    "id": 3,
    "name": "Abwieger",
@@ -26,18 +12,18 @@
    "typ": "Verwiegung"
   },
   {
-   "id": 4,
-   "name": "Knet Maschinen",
-   "kap_faktor": 3,
-   "kap_einheit_label": "Stellplatz",
-   "typ": "Knetmaschine"
-  },
-  {
    "id": 5,
-   "name": "Teigruhe Platz",
+   "name": "Teigruhe",
    "kap_faktor": 20,
    "kap_einheit_label": "Stellplatz",
    "typ": "Teigruhe Stellplatz"
+  },
+  {
+   "id": 1,
+   "name": "Rondo",
+   "kap_faktor": 1,
+   "kap_einheit_label": "",
+   "typ": "Aufarbeitungslinie/Tisch"
   },
   {
    "id": 6,
@@ -48,14 +34,14 @@
   },
   {
    "id": 7,
-   "name": "Stückgare Platz",
+   "name": "Stückgare",
    "kap_faktor": 20,
    "kap_einheit_label": "Stellplatz",
    "typ": "Gärraum"
   },
   {
    "id": 8,
-   "name": "ETO",
+   "name": "Backen",
    "kap_faktor": 4,
    "kap_einheit_label": "Öfen",
    "typ": "Ofen"
@@ -63,37 +49,7 @@
  ],
  "schichtfenster": [
   {
-   "ap_id": 1,
-   "fenster": [
-    [
-     360,
-     720
-    ],
-    [
-     720,
-     1140
-    ]
-   ]
-  },
-  {
-   "ap_id": 2,
-   "fenster": []
-  },
-  {
    "ap_id": 3,
-   "fenster": [
-    [
-     0,
-     300
-    ],
-    [
-     900,
-     1440
-    ]
-   ]
-  },
-  {
-   "ap_id": 4,
    "fenster": [
     [
      0,
@@ -115,6 +71,19 @@
     [
      900,
      1440
+    ]
+   ]
+  },
+  {
+   "ap_id": 1,
+   "fenster": [
+    [
+     360,
+     720
+    ],
+    [
+     720,
+     1140
     ]
    ]
   },
@@ -199,19 +168,6 @@
    "typ": "Frischeprodukt"
   },
   {
-   "id": 478437,
-   "ap_id": 2,
-   "herd_index": null,
-   "a": 19,
-   "e": 42,
-   "menge": 767.0,
-   "einheit": "Stück",
-   "pid": 7,
-   "produkt_nr": "1003",
-   "produkt": "Franzbrötchen",
-   "typ": "Endprodukt"
-  },
-  {
    "id": 479345,
    "ap_id": 7,
    "herd_index": 1,
@@ -251,19 +207,6 @@
    "typ": "Frischeprodukt"
   },
   {
-   "id": 479365,
-   "ap_id": 4,
-   "herd_index": 1,
-   "a": 31,
-   "e": 39,
-   "menge": 158.51,
-   "einheit": "kg",
-   "pid": 34,
-   "produkt_nr": "2011",
-   "produkt": "Hausbrot 1250g",
-   "typ": "Frischeprodukt"
-  },
-  {
    "id": 479328,
    "ap_id": 8,
    "herd_index": 1,
@@ -275,19 +218,6 @@
    "produkt_nr": "2014",
    "produkt": "Landbrot natur 750g",
    "typ": "Frischeprodukt"
-  },
-  {
-   "id": 478438,
-   "ap_id": 2,
-   "herd_index": null,
-   "a": 42,
-   "e": 66,
-   "menge": 800.0,
-   "einheit": "Stück",
-   "pid": 8,
-   "produkt_nr": "1004",
-   "produkt": "Hörnchen",
-   "typ": "Endprodukt"
   },
   {
    "id": 479352,
@@ -342,19 +272,6 @@
    "typ": "Frischeprodukt"
   },
   {
-   "id": 478439,
-   "ap_id": 2,
-   "herd_index": null,
-   "a": 66,
-   "e": 77,
-   "menge": 366.0,
-   "einheit": "Stück",
-   "pid": 17,
-   "produkt_nr": "1001",
-   "produkt": "Bienenstich",
-   "typ": "Endprodukt"
-  },
-  {
    "id": 479364,
    "ap_id": 6,
    "herd_index": null,
@@ -366,19 +283,6 @@
    "produkt_nr": "2011",
    "produkt": "Hausbrot 1250g",
    "typ": "Frischeprodukt"
-  },
-  {
-   "id": 478440,
-   "ap_id": 2,
-   "herd_index": null,
-   "a": 77,
-   "e": 102,
-   "menge": 837.0,
-   "einheit": "Stück",
-   "pid": 11,
-   "produkt_nr": "1006",
-   "produkt": "Laugenbagel Käse",
-   "typ": "Endprodukt"
   },
   {
    "id": 479344,
@@ -472,19 +376,6 @@
    "typ": "Frischeprodukt"
   },
   {
-   "id": 478441,
-   "ap_id": 2,
-   "herd_index": null,
-   "a": 102,
-   "e": 110,
-   "menge": 281.0,
-   "einheit": "Stück",
-   "pid": 10,
-   "produkt_nr": "1007",
-   "produkt": "Laugenbagel Kümmel",
-   "typ": "Endprodukt"
-  },
-  {
    "id": 479369,
    "ap_id": 7,
    "herd_index": 4,
@@ -498,32 +389,6 @@
    "typ": "Frischeprodukt"
   },
   {
-   "id": 478442,
-   "ap_id": 2,
-   "herd_index": null,
-   "a": 110,
-   "e": 120,
-   "menge": 319.0,
-   "einheit": "Stück",
-   "pid": 13,
-   "produkt_nr": "1008",
-   "produkt": "Laugenbagel Mohn",
-   "typ": "Endprodukt"
-  },
-  {
-   "id": 478443,
-   "ap_id": 2,
-   "herd_index": null,
-   "a": 120,
-   "e": 142,
-   "menge": 724.0,
-   "einheit": "Stück",
-   "pid": 12,
-   "produkt_nr": "1009",
-   "produkt": "Laugenbagel natur",
-   "typ": "Endprodukt"
-  },
-  {
    "id": 479358,
    "ap_id": 8,
    "herd_index": 2,
@@ -535,19 +400,6 @@
    "produkt_nr": "2011",
    "produkt": "Hausbrot 1250g",
    "typ": "Frischeprodukt"
-  },
-  {
-   "id": 478444,
-   "ap_id": 2,
-   "herd_index": null,
-   "a": 141,
-   "e": 148,
-   "menge": 217.028,
-   "einheit": "Stück",
-   "pid": 9,
-   "produkt_nr": "1011",
-   "produkt": "Laugensnack",
-   "typ": "Endprodukt"
   },
   {
    "id": 479359,
@@ -576,19 +428,6 @@
    "typ": "Frischeprodukt"
   },
   {
-   "id": 478445,
-   "ap_id": 2,
-   "herd_index": null,
-   "a": 149,
-   "e": 171,
-   "menge": 744.0,
-   "einheit": "Stück",
-   "pid": 14,
-   "produkt_nr": "1014",
-   "produkt": "Rosinenschnecke",
-   "typ": "Endprodukt"
-  },
-  {
    "id": 479368,
    "ap_id": 8,
    "herd_index": 1,
@@ -600,45 +439,6 @@
    "produkt_nr": "2001",
    "produkt": "4-Schrot-Brot 500g",
    "typ": "Frischeprodukt"
-  },
-  {
-   "id": 478446,
-   "ap_id": 2,
-   "herd_index": null,
-   "a": 170,
-   "e": 179,
-   "menge": 292.0,
-   "einheit": "Stück",
-   "pid": 18,
-   "produkt_nr": "1016",
-   "produkt": "Streuselkuchen XL",
-   "typ": "Endprodukt"
-  },
-  {
-   "id": 478447,
-   "ap_id": 2,
-   "herd_index": null,
-   "a": 180,
-   "e": 200,
-   "menge": 681.0,
-   "einheit": "Stück",
-   "pid": 15,
-   "produkt_nr": "1017",
-   "produkt": "Streuseltaler",
-   "typ": "Endprodukt"
-  },
-  {
-   "id": 478448,
-   "ap_id": 2,
-   "herd_index": null,
-   "a": 200,
-   "e": 210,
-   "menge": 326.0,
-   "einheit": "Stück",
-   "pid": 16,
-   "produkt_nr": "1018",
-   "produkt": "Streuseltaler Erdbeer",
-   "typ": "Endprodukt"
   },
   {
    "id": 478742,
@@ -743,45 +543,6 @@
    "produkt_nr": "31011",
    "produkt": "Laugensnack TGL",
    "typ": "Zwischenlagerprodukt"
-  },
-  {
-   "id": 479387,
-   "ap_id": 4,
-   "herd_index": 1,
-   "a": 862,
-   "e": 870,
-   "menge": 121.909,
-   "einheit": "kg",
-   "pid": 32,
-   "produkt_nr": "2008",
-   "produkt": "Dinkel-Gerster 1250g",
-   "typ": "Frischeprodukt"
-  },
-  {
-   "id": 479384,
-   "ap_id": 4,
-   "herd_index": 2,
-   "a": 866,
-   "e": 874,
-   "menge": 122.053,
-   "einheit": "kg",
-   "pid": 32,
-   "produkt_nr": "2008",
-   "produkt": "Dinkel-Gerster 1250g",
-   "typ": "Frischeprodukt"
-  },
-  {
-   "id": 479381,
-   "ap_id": 4,
-   "herd_index": 3,
-   "a": 870,
-   "e": 878,
-   "menge": 122.053,
-   "einheit": "kg",
-   "pid": 32,
-   "produkt_nr": "2008",
-   "produkt": "Dinkel-Gerster 1250g",
-   "typ": "Frischeprodukt"
   },
   {
    "id": 479388,
@@ -927,45 +688,6 @@
    "typ": "Frischeprodukt"
   },
   {
-   "id": 479403,
-   "ap_id": 4,
-   "herd_index": 1,
-   "a": 957,
-   "e": 965,
-   "menge": 121.909,
-   "einheit": "kg",
-   "pid": 32,
-   "produkt_nr": "2008",
-   "produkt": "Dinkel-Gerster 1250g",
-   "typ": "Frischeprodukt"
-  },
-  {
-   "id": 479400,
-   "ap_id": 4,
-   "herd_index": 2,
-   "a": 961,
-   "e": 969,
-   "menge": 122.053,
-   "einheit": "kg",
-   "pid": 32,
-   "produkt_nr": "2008",
-   "produkt": "Dinkel-Gerster 1250g",
-   "typ": "Frischeprodukt"
-  },
-  {
-   "id": 479397,
-   "ap_id": 4,
-   "herd_index": 3,
-   "a": 965,
-   "e": 973,
-   "menge": 122.053,
-   "einheit": "kg",
-   "pid": 32,
-   "produkt_nr": "2008",
-   "produkt": "Dinkel-Gerster 1250g",
-   "typ": "Frischeprodukt"
-  },
-  {
    "id": 479404,
    "ap_id": 5,
    "herd_index": 1,
@@ -1041,19 +763,6 @@
    "pid": 32,
    "produkt_nr": "2008",
    "produkt": "Dinkel-Gerster 1250g",
-   "typ": "Frischeprodukt"
-  },
-  {
-   "id": 479409,
-   "ap_id": 4,
-   "herd_index": 1,
-   "a": 1002,
-   "e": 1010,
-   "menge": 48.4,
-   "einheit": "kg",
-   "pid": 33,
-   "produkt_nr": "2009",
-   "produkt": "Dinkel-Gerster 500g",
    "typ": "Frischeprodukt"
   },
   {
@@ -1187,32 +896,6 @@
    "typ": "Frischeprodukt"
   },
   {
-   "id": 479472,
-   "ap_id": 4,
-   "herd_index": 1,
-   "a": 1064,
-   "e": 1084,
-   "menge": 67.32,
-   "einheit": "kg",
-   "pid": 48,
-   "produkt_nr": "2002",
-   "produkt": "Baguette Olive Stück",
-   "typ": "Frischeprodukt"
-  },
-  {
-   "id": 479456,
-   "ap_id": 4,
-   "herd_index": 2,
-   "a": 1069,
-   "e": 1089,
-   "menge": 53.13,
-   "einheit": "kg",
-   "pid": 49,
-   "produkt_nr": "2004",
-   "produkt": "Baguette Zwiebel Stück",
-   "typ": "Frischeprodukt"
-  },
-  {
    "id": 479417,
    "ap_id": 3,
    "herd_index": 1,
@@ -1252,19 +935,6 @@
    "typ": "Frischeprodukt"
   },
   {
-   "id": 479415,
-   "ap_id": 4,
-   "herd_index": 3,
-   "a": 1077,
-   "e": 1085,
-   "menge": 48.4,
-   "einheit": "kg",
-   "pid": 33,
-   "produkt_nr": "2009",
-   "produkt": "Dinkel-Gerster 500g",
-   "typ": "Frischeprodukt"
-  },
-  {
    "id": 479450,
    "ap_id": 3,
    "herd_index": 2,
@@ -1288,32 +958,6 @@
    "pid": 45,
    "produkt_nr": "2013",
    "produkt": "Kürbiskernbrot 1000g",
-   "typ": "Frischeprodukt"
-  },
-  {
-   "id": 479421,
-   "ap_id": 4,
-   "herd_index": 1,
-   "a": 1086,
-   "e": 1094,
-   "menge": 136.08,
-   "einheit": "kg",
-   "pid": 38,
-   "produkt_nr": "2018",
-   "produkt": "Saatenbrot 1000g",
-   "typ": "Frischeprodukt"
-  },
-  {
-   "id": 479424,
-   "ap_id": 4,
-   "herd_index": 3,
-   "a": 1086,
-   "e": 1094,
-   "menge": 136.08,
-   "einheit": "kg",
-   "pid": 38,
-   "produkt_nr": "2018",
-   "produkt": "Saatenbrot 1000g",
    "typ": "Frischeprodukt"
   },
   {
@@ -1395,32 +1039,6 @@
    "typ": "Frischeprodukt"
   },
   {
-   "id": 479448,
-   "ap_id": 4,
-   "herd_index": 2,
-   "a": 1099,
-   "e": 1114,
-   "menge": 100.275,
-   "einheit": "kg",
-   "pid": 45,
-   "produkt_nr": "2013",
-   "produkt": "Kürbiskernbrot 1000g",
-   "typ": "Frischeprodukt"
-  },
-  {
-   "id": 479445,
-   "ap_id": 4,
-   "herd_index": 1,
-   "a": 1099,
-   "e": 1114,
-   "menge": 100.275,
-   "einheit": "kg",
-   "pid": 45,
-   "produkt_nr": "2013",
-   "produkt": "Kürbiskernbrot 1000g",
-   "typ": "Frischeprodukt"
-  },
-  {
    "id": 479432,
    "ap_id": 3,
    "herd_index": 1,
@@ -1499,32 +1117,6 @@
    "typ": "Frischeprodukt"
   },
   {
-   "id": 479430,
-   "ap_id": 4,
-   "herd_index": 3,
-   "a": 1111,
-   "e": 1119,
-   "menge": 92.565,
-   "einheit": "kg",
-   "pid": 39,
-   "produkt_nr": "2010",
-   "produkt": "Dinkelkruste 500g",
-   "typ": "Frischeprodukt"
-  },
-  {
-   "id": 479439,
-   "ap_id": 4,
-   "herd_index": 1,
-   "a": 1115,
-   "e": 1123,
-   "menge": 86.8,
-   "einheit": "kg",
-   "pid": 35,
-   "produkt_nr": "2017",
-   "produkt": "Roggenkruste 1000g",
-   "typ": "Frischeprodukt"
-  },
-  {
    "id": 479406,
    "ap_id": 8,
    "herd_index": 3,
@@ -1561,19 +1153,6 @@
    "pid": 45,
    "produkt_nr": "2013",
    "produkt": "Kürbiskernbrot 1000g",
-   "typ": "Frischeprodukt"
-  },
-  {
-   "id": 479436,
-   "ap_id": 4,
-   "herd_index": 2,
-   "a": 1119,
-   "e": 1127,
-   "menge": 86.8,
-   "einheit": "kg",
-   "pid": 35,
-   "produkt_nr": "2017",
-   "produkt": "Roggenkruste 1000g",
    "typ": "Frischeprodukt"
   },
   {
@@ -1655,19 +1234,6 @@
    "typ": "Frischeprodukt"
   },
   {
-   "id": 479464,
-   "ap_id": 4,
-   "herd_index": 1,
-   "a": 1134,
-   "e": 1154,
-   "menge": 49.5,
-   "einheit": "kg",
-   "pid": 50,
-   "produkt_nr": "2003",
-   "produkt": "Baguette Tomate Stück",
-   "typ": "Frischeprodukt"
-  },
-  {
    "id": 479429,
    "ap_id": 6,
    "herd_index": null,
@@ -1743,19 +1309,6 @@
    "pid": 39,
    "produkt_nr": "2010",
    "produkt": "Dinkelkruste 500g",
-   "typ": "Frischeprodukt"
-  },
-  {
-   "id": 479513,
-   "ap_id": 4,
-   "herd_index": 1,
-   "a": 1173,
-   "e": 1189,
-   "menge": 127.02,
-   "einheit": "kg",
-   "pid": 42,
-   "produkt_nr": "2019",
-   "produkt": "Schweizer Kastenbrot 750g",
    "typ": "Frischeprodukt"
   },
   {
@@ -1967,19 +1520,6 @@
    "typ": "Frischeprodukt"
   },
   {
-   "id": 479481,
-   "ap_id": 4,
-   "herd_index": 1,
-   "a": 1300,
-   "e": 1308,
-   "menge": 87.36,
-   "einheit": "kg",
-   "pid": 35,
-   "produkt_nr": "2017",
-   "produkt": "Roggenkruste 1000g",
-   "typ": "Frischeprodukt"
-  },
-  {
    "id": 479463,
    "ap_id": 6,
    "herd_index": null,
@@ -2006,19 +1546,6 @@
    "typ": "Frischeprodukt"
   },
   {
-   "id": 479478,
-   "ap_id": 4,
-   "herd_index": 2,
-   "a": 1304,
-   "e": 1312,
-   "menge": 87.36,
-   "einheit": "kg",
-   "pid": 35,
-   "produkt_nr": "2017",
-   "produkt": "Roggenkruste 1000g",
-   "typ": "Frischeprodukt"
-  },
-  {
    "id": 479452,
    "ap_id": 8,
    "herd_index": 2,
@@ -2029,45 +1556,6 @@
    "pid": 49,
    "produkt_nr": "2004",
    "produkt": "Baguette Zwiebel Stück",
-   "typ": "Frischeprodukt"
-  },
-  {
-   "id": 478449,
-   "ap_id": 2,
-   "herd_index": null,
-   "a": 1309,
-   "e": 1333,
-   "menge": 809.0,
-   "einheit": "Stück",
-   "pid": 1,
-   "produkt_nr": "1010",
-   "produkt": "Laugenecke",
-   "typ": "Endprodukt"
-  },
-  {
-   "id": 479491,
-   "ap_id": 4,
-   "herd_index": 1,
-   "a": 1311,
-   "e": 1319,
-   "menge": 125.28,
-   "einheit": "kg",
-   "pid": 36,
-   "produkt_nr": "2014",
-   "produkt": "Landbrot natur 750g",
-   "typ": "Frischeprodukt"
-  },
-  {
-   "id": 479494,
-   "ap_id": 4,
-   "herd_index": 3,
-   "a": 1311,
-   "e": 1319,
-   "menge": 125.28,
-   "einheit": "kg",
-   "pid": 36,
-   "produkt_nr": "2014",
-   "produkt": "Landbrot natur 750g",
    "typ": "Frischeprodukt"
   },
   {
@@ -2160,19 +1648,6 @@
    "produkt_nr": "2002",
    "produkt": "Baguette Olive Stück",
    "typ": "Frischeprodukt"
-  },
-  {
-   "id": 478450,
-   "ap_id": 2,
-   "herd_index": null,
-   "a": 1334,
-   "e": 1378,
-   "menge": 1471.0,
-   "einheit": "Stück",
-   "pid": 2,
-   "produkt_nr": "1012",
-   "produkt": "Laugenstange",
-   "typ": "Endprodukt"
   },
   {
    "id": 479469,
@@ -2292,19 +1767,6 @@
    "typ": "Frischeprodukt"
   },
   {
-   "id": 478451,
-   "ap_id": 2,
-   "herd_index": null,
-   "a": 1378,
-   "e": 1408,
-   "menge": 995.0,
-   "einheit": "Stück",
-   "pid": 3,
-   "produkt_nr": "1002",
-   "produkt": "Butter-Croissant",
-   "typ": "Endprodukt"
-  },
-  {
    "id": 479467,
    "ap_id": 8,
    "herd_index": 4,
@@ -2328,19 +1790,6 @@
    "pid": 36,
    "produkt_nr": "2014",
    "produkt": "Landbrot natur 750g",
-   "typ": "Frischeprodukt"
-  },
-  {
-   "id": 479532,
-   "ap_id": 4,
-   "herd_index": 1,
-   "a": 1386,
-   "e": 1399,
-   "menge": 82.28,
-   "einheit": "kg",
-   "pid": 37,
-   "produkt_nr": "2001",
-   "produkt": "4-Schrot-Brot 500g",
    "typ": "Frischeprodukt"
   },
   {
@@ -2409,58 +1858,6 @@
    "typ": "Frischeprodukt"
   },
   {
-   "id": 478452,
-   "ap_id": 2,
-   "herd_index": null,
-   "a": 1408,
-   "e": 1419,
-   "menge": 371.0,
-   "einheit": "Stück",
-   "pid": 4,
-   "produkt_nr": "1005",
-   "produkt": "Käse Croissant",
-   "typ": "Endprodukt"
-  },
-  {
-   "id": 479502,
-   "ap_id": 4,
-   "herd_index": 1,
-   "a": 1417,
-   "e": 1425,
-   "menge": 102.66,
-   "einheit": "kg",
-   "pid": 31,
-   "produkt_nr": "2016",
-   "produkt": "Paderborner",
-   "typ": "Frischeprodukt"
-  },
-  {
-   "id": 479505,
-   "ap_id": 4,
-   "herd_index": 2,
-   "a": 1417,
-   "e": 1425,
-   "menge": 102.66,
-   "einheit": "kg",
-   "pid": 31,
-   "produkt_nr": "2016",
-   "produkt": "Paderborner",
-   "typ": "Frischeprodukt"
-  },
-  {
-   "id": 478453,
-   "ap_id": 2,
-   "herd_index": null,
-   "a": 1419,
-   "e": 1431,
-   "menge": 416.0,
-   "einheit": "Stück",
-   "pid": 5,
-   "produkt_nr": "1013",
-   "produkt": "Mandel Croissant",
-   "typ": "Endprodukt"
-  },
-  {
    "id": 479475,
    "ap_id": 8,
    "herd_index": 3,
@@ -2498,64 +1895,9 @@
    "produkt_nr": "2016",
    "produkt": "Paderborner",
    "typ": "Frischeprodukt"
-  },
-  {
-   "id": 478454,
-   "ap_id": 2,
-   "herd_index": null,
-   "a": 1431,
-   "e": 1459,
-   "menge": 932.0,
-   "einheit": "Stück",
-   "pid": 6,
-   "produkt_nr": "1015",
-   "produkt": "Schoko-Croissant",
-   "typ": "Endprodukt"
   }
  ],
  "sieben_tage": [
-  {
-   "ap_id": 1,
-   "stunden": [
-    9.3,
-    12.4,
-    6.1,
-    0.0,
-    3.4,
-    3.9,
-    6.5
-   ],
-   "kapazitaet": [
-    13.0,
-    13.0,
-    8.0,
-    0.0,
-    13.0,
-    13.0,
-    13.0
-   ]
-  },
-  {
-   "ap_id": 2,
-   "stunden": [
-    5.7,
-    5.6,
-    5.1,
-    6.4,
-    5.2,
-    4.8,
-    5.5
-   ],
-   "kapazitaet": [
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0
-   ]
-  },
   {
    "ap_id": 3,
    "stunden": [
@@ -2578,27 +1920,6 @@
    ]
   },
   {
-   "ap_id": 4,
-   "stunden": [
-    4.7,
-    4.7,
-    1.3,
-    4.4,
-    4.4,
-    4.0,
-    4.2
-   ],
-   "kapazitaet": [
-    42.0,
-    42.0,
-    15.0,
-    27.0,
-    42.0,
-    42.0,
-    42.0
-   ]
-  },
-  {
    "ap_id": 5,
    "stunden": [
     26.0,
@@ -2617,6 +1938,27 @@
     280.0,
     280.0,
     280.0
+   ]
+  },
+  {
+   "ap_id": 1,
+   "stunden": [
+    9.3,
+    12.4,
+    6.1,
+    0.0,
+    3.4,
+    3.9,
+    6.5
+   ],
+   "kapazitaet": [
+    13.0,
+    13.0,
+    8.0,
+    0.0,
+    13.0,
+    13.0,
+    13.0
    ]
   },
   {
@@ -2682,5 +2024,199 @@
     48.0
    ]
   }
- ]
+ ],
+ "ergebnis": {
+  "tage": [
+   {
+    "off": -27,
+    "menge": 1772,
+    "prod": 86.5
+   },
+   {
+    "off": -26,
+    "menge": 315,
+    "prod": null
+   },
+   {
+    "off": -25,
+    "menge": 0,
+    "prod": null
+   },
+   {
+    "off": -24,
+    "menge": 0,
+    "prod": null
+   },
+   {
+    "off": -23,
+    "menge": 1738,
+    "prod": 88.8
+   },
+   {
+    "off": -22,
+    "menge": 368,
+    "prod": null
+   },
+   {
+    "off": -21,
+    "menge": 2901,
+    "prod": 84.7
+   },
+   {
+    "off": -20,
+    "menge": 2340,
+    "prod": 77.1
+   },
+   {
+    "off": -19,
+    "menge": 2928,
+    "prod": 78.3
+   },
+   {
+    "off": -18,
+    "menge": 2067,
+    "prod": 85.5
+   },
+   {
+    "off": -17,
+    "menge": 2293,
+    "prod": 90.9
+   },
+   {
+    "off": -16,
+    "menge": 1977,
+    "prod": 81.5
+   },
+   {
+    "off": -15,
+    "menge": 121,
+    "prod": null
+   },
+   {
+    "off": -14,
+    "menge": 3481,
+    "prod": 84.0
+   },
+   {
+    "off": -13,
+    "menge": 199,
+    "prod": null
+   },
+   {
+    "off": -12,
+    "menge": 0,
+    "prod": null
+   },
+   {
+    "off": -11,
+    "menge": 2208,
+    "prod": 96.0
+   },
+   {
+    "off": -10,
+    "menge": 2731,
+    "prod": 80.3
+   },
+   {
+    "off": -9,
+    "menge": 2238,
+    "prod": 85.1
+   },
+   {
+    "off": -8,
+    "menge": 360,
+    "prod": null
+   },
+   {
+    "off": -7,
+    "menge": 3476,
+    "prod": 81.1
+   },
+   {
+    "off": -6,
+    "menge": 1921,
+    "prod": 83.0
+   },
+   {
+    "off": -5,
+    "menge": 1890,
+    "prod": 90.4
+   },
+   {
+    "off": -4,
+    "menge": 2267,
+    "prod": 80.9
+   },
+   {
+    "off": -3,
+    "menge": 2203,
+    "prod": 87.2
+   },
+   {
+    "off": -2,
+    "menge": 238,
+    "prod": null
+   },
+   {
+    "off": -1,
+    "menge": 297,
+    "prod": null
+   },
+   {
+    "off": 0,
+    "menge": 2433,
+    "prod": 88.1
+   }
+  ],
+  "ende_wochentag": 7,
+  "saldo": [
+   {
+    "ap_id": 3,
+    "saldo_h": 0.1,
+    "prod": 100.4,
+    "soll_h": 33.8,
+    "ist_h": 33.7
+   },
+   {
+    "ap_id": 5,
+    "saldo_h": -0.6,
+    "prod": 97.2,
+    "soll_h": 21.4,
+    "ist_h": 22.0
+   },
+   {
+    "ap_id": 1,
+    "saldo_h": 0.0,
+    "prod": 100.0,
+    "soll_h": 25.0,
+    "ist_h": 25.0
+   },
+   {
+    "ap_id": 6,
+    "saldo_h": 0.8,
+    "prod": 101.5,
+    "soll_h": 53.3,
+    "ist_h": 52.5
+   },
+   {
+    "ap_id": 7,
+    "saldo_h": -1.2,
+    "prod": 96.6,
+    "soll_h": 34.1,
+    "ist_h": 35.3
+   },
+   {
+    "ap_id": 8,
+    "saldo_h": -102.9,
+    "prod": 79.1,
+    "soll_h": 389.2,
+    "ist_h": 492.1
+   }
+  ],
+  "gesamt": {
+   "prod": 84.3,
+   "saldo_h": -103.8,
+   "menge": 44762
+  }
+ }
 }

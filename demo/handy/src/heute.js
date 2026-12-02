@@ -41,7 +41,7 @@ export function zeigeHeute(el, daten) {
         const jetzt = Date.now(), fenster = 2 * 60 * MIN;
         const los = (a) => slots.filter((s) => s.ap_id === a.id
             && new Date(s.end) > jetzt - fenster && new Date(s.start) < jetzt + fenster).length;
-        const ofen = (a) => (/eto|ofen|thermo|stikken|sticken/i.test(a.name) ? 0.5 : 0);
+        const ofen = (a) => (/backen|eto|ofen|thermo|stikken|sticken/i.test(a.name) ? 0.5 : 0);
         _apWahl = [...aps].sort((x, y) => (los(y) + ofen(y)) - (los(x) + ofen(x)))[0].id;
     }
     const ap = aps.find((a) => a.id === _apWahl);
