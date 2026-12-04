@@ -15,6 +15,10 @@
 <style>
   /* Handy-Demo ARWIS (Ninox #1405) — Hochformat, Karten zum Wischen.
      Konzept: docs_pages/Konzept-1405-Dashboard-PWA-Handy.md */
+  /* Inter wird mitgeliefert (fonts/, SIL OFL 1.1) wie in BM, Tracker und
+     AW — kein CDN, offline gleich (ARWIS1 04.12.2026). */
+  @font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;
+    src:url("fonts/InterVariable.woff2") format("woff2");}
   :root{
     --blau:#4A6BC1; --blau-soft:#EDF1FA; --tx:#1F1E1B; --tx2:#7d786f; --tx3:#b3ada3;
     --linie:rgba(31,30,27,.10); --gruen:#2E7D32; --amber:#C77A2A; --rot:#C0392B; --teal:#1F9E77;
@@ -22,7 +26,7 @@
   }
   *{box-sizing:border-box;}
   html,body{margin:0;height:100%;background:var(--grund);color:var(--tx);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     -webkit-font-smoothing:antialiased;overscroll-behavior:none;}
   body{display:flex;flex-direction:column;}
 
